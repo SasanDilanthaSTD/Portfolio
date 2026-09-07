@@ -1,6 +1,12 @@
 # Sasan Dilantha Portfolio
 
-A production-ready Next.js landing page built around an interactive Spline scene and a free Aceternity-style spotlight component.
+A production-grade Next.js portfolio with an interactive Spline guide named Odin and two connected visitor journeys.
+
+- `/` — Odin welcome and route selection
+- `/portfolio` — familiar section-based portfolio
+- `/story` — interactive command-deck narrative
+
+TechStory supports `help`, `travel about`, `travel experience`, `travel projects`, `travel skills`, `travel contact`, `travel cv`, `download cv`, `clear`, `general`, and `home`. `cd`, `open`, and `go` work as travel aliases.
 
 ## Run locally
 
@@ -9,7 +15,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open the local URL printed by Next.js.
 
 ## Quality checks
 
@@ -23,8 +29,10 @@ The visual QA evidence and report are stored under `qa/` and `design-qa.md`.
 ## Stack
 
 - Next.js App Router, React, TypeScript, and Tailwind CSS
-- Motion for entrance animation and reduced-motion support
+- Motion for varied route and destination transitions with reduced-motion support
 - Spline React runtime with a self-hosted scene and WASM asset
 - Lucide and React Icons
+
+Portfolio content is centralized in `src/data/portfolio.ts`. The public graduate résumé is stored at `public/Sasan_Dilantha_CV.pdf`.
 
 See `THIRD_PARTY_NOTICES.md` for the reference component and asset sources.

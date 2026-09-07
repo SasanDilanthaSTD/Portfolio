@@ -1,0 +1,90 @@
+--- PAGE 1 ---
+LastupdatedinJanuary2026
+Sasan Dilantha
++ No.2,RajaMawatha,PahalaHaththiniya,Marawila (cid:132) +94719236152 (cid:132) +94771707822
+# sasandilantha@gmail.com (cid:18) sasan-dilantha.me (cid:240) linkedin.com/in/sasan-dilantha § SasanDilantha
+§ SasanDilanthaSTD
+Who am I
+Passionate Software Engineer and Computer Science graduate with hands-on experience designing cross-platform
+mobileapplicationsandsecurenativeAndroidsolutions. HighlyproficientinKotlin,Java,andReactNative,build-
+ing secure mobile architectures and developing scalable backend REST APIs using Docker. Skilled in implementing
+robust security protocols (OAuth2, cryptographic algorithms), managing cross-platform CI/CD pipelines, and applying
+clean architecture principles. Dedicated to continuous optimization and eager to leverage my hybrid mobile expertise
+tobuildhigh-performanceKotlinMultiplatform(KMM)solutionsforcomplexenterprisechallenges.
+Education
+BSc(Hons) Computer Science & Technology, Uva Wellassa University of Sri Sept2021–Sept2025
+Lanka.
+• CumulativeGPA:3.48/4.00
+DiplomainInformationTechnology,WayambaUniversityofSriLanka. 2019–2020
+• Coursework: .NET,PHP
+Experience
+CogentSolutions™,FullStackEngineer Colombo03,SriLanka
+April2025–PRESENT
+• Designed and deployed scalable cross-platform applications, implementing ro-
+bust,cleanarchitecturesfordynamicdataretrieval,statemanagement,andcom-
+plexmulti-stepuserworkflows.
+• Builtandintegratedsecurecommunicationlayers,enablingseamlessAPIorches-
+tration and secure data exchange between mobile clients and internal enterprise
+systemsusingrobustauthenticationpractices.
+• DevelopedscalableRESTAPIsusingFastAPItoservecross-platformmobileappli-
+cations, containerizing end-to-end services with Docker to facilitate robust Linux
+deploymentsandcross-platformCI/CDpipelines.
+• Engineeredautomatedapplicationworkflowsandoptimizedsystemperformance,
+implementing strict code quality and testing practices to improve reliability and
+overalldeveloperexperience.
+Projects
+CipherX:SecureMessageEncryptionMobileApp-Designedanddevelopedanative CipherXrepo2
+Androidapplication (Kotlin) toimplement classiccryptographic algorithmsfor robust
+dataprivacy. Managedthecompletemobiledevelopmentlifecycle,engineeringsecure
+mobilearchitecturesandintuitiveinterfacesfor end-to-endmessageencryption.
+• Tools Used: Kotlin, Java | Android Studio, Material UI | Cryptographic Algorithms
+(Vigenère,Caesar,Transposition)
+AI Voice Assistant Mobile App (LLM Application) - Developed a real-time conversa- Projectrepo2
+tional AI mobile application using OpenAI APIs; applied structured prompt engineer-
+ing for response optimization and designed multi-turn LLM workflows integrated into
+aproduction-readyReactNativeapplication.
+SasanDilantha-Page1of2
+
+--- PAGE 2 ---
+• ToolsUsed: ReactNative,Expo,OpenAIAPI.
+Poultry Farm System (PMS) - A microservices-based poultry farm management ap- Projectrepo-backend2
+plicationwithIoTintegration,whereESP32devicescollectreal-timeenvironmentaldata Projectrepo-frontend2
+(temperature, humidity, ammonia) processed through a Flask-based ingestion service
+and streamed via Apache Kafka to Spring Boot microservices for data aggregation,
+analytics,andbusinesslogic,withaReactNativemobileinterfaceprovidingreal-time
+monitoringandalertsforefficientfarmoperations
+• ToolsUsed: SpringBoot,MySQL,Kafka|Flask,MongoDB|ESP32|Expo
+Semi-Centralized Automatic Warehousing System - A Webots-based warehouse au- Demo2
+tomationsimulationusingKUKAYouBotandMQTTforreal-timecoordination. Projectrepo2
+• ToolsUsed: C,C++,Webots,MQTT,ROS
+Skills
+Programming: Kotlin,Java,Python,C/C++,PHP,Golang,React,SpringBoot,Django,Flask,Spring,Expo,Flutter,ROS
+Other: TensorFlow, PyTorch, Scikit-Learn, LangChain, LangGraph, OpenCV, Apache Kafka, PyQT, MySQL, MongoDB,
+MQTT,Webots,GCP
+Certifications
+FundamentalsofMLOps Feb2025
+KodeKloud
+ArtificialIntelligenceinEmbeddedSystems Oct2024
+UniversityofMoratuwa
+AI/MLEngineer-Stage1and2 Jun2022|Feb2024
+SLIIT|SriLankaInstituteofInformationTechnology
+Awards & Competitions
+Top10BestInnovationsintheInnovatewithBallerina 2024
+OrganizedbytheIEEEStudentBranch,UniversityofMoratuwa,incollaborationwithWSO2
+IEEEXtreme 2023,2022,2021
+OrganizedandmanagedbytheIEEEXtremeExecutiveCommittee
+GoogleHashCode 2022
+OrganizedbyGoogle
+Leadership & Extracurricular Activities
+ClubLead,FOSSCommunity-UWU Jun2024-Jun2025
+Chairperson,IEEEIndustryApplicationsSociety Jan2024-Apr2025
+TeamMember,UniversitySLUGCricketTeam 2023/2024
+ProgramTeamMember,LET’sTalkProject Mar2023-Jan2024
+IEEEYoungProfessionals,SriLanka
+References
+Mr. JanakaKapuliyadde Mr. SudarakaSenevirathne
+HeadofMarketing, CommunityLead,
+CodeGenInternational. FOSSSriLanka.
++94702054044 +94713009095
+kjanakachamara@gmail.com sudharakafb@gmail.com
+SasanDilantha-Page2of2

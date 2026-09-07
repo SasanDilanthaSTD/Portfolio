@@ -5,10 +5,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sasan-dilantha.me"),
   title: "Sasan Dilantha — Software Engineer & AI/ML Developer",
-  description: "Computer Science undergraduate building thoughtful software, intelligent systems, and full-stack products.",
+  description: "Computer Science graduate building production software, intelligent systems, data platforms, and connected products.",
   openGraph: {
     title: "Sasan Dilantha — Software Engineer & AI/ML Developer",
-    description: "Building thoughtful software and intelligent systems for the real world.",
+    description: "Building production software and intelligent systems for the real world.",
     type: "website",
   },
 };
@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

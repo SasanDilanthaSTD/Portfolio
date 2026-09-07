@@ -1,0 +1,99 @@
+--- PAGE 1 ---
+Sasan Dilantha
+LastupdatedinJuly2026
++ No.2,RajaMawatha,PahalaHaththiniya,Marawila (cid:132) +94719236152 (cid:132) +94771707822 # sasandilantha@gmail.com
+(cid:18) sasan-dilantha.me (cid:240) linkedin.com/in/sasan-dilantha § SasanDilantha § SasanDilanthaSTD
+Who am I
+Software & Infrastructure Automation Engineer and Computer Science graduate with hands-on experience building backend mi-
+croservices (Java/Spring Boot), REST APIs, and automated tools. Highly proficient in Python, Bash scripting, and managing
+PostgreSQL database layers alongside Linux containerized workloads (Docker). Proven track record integrating system APIs,
+configuring CI/CD automation loops, and maintaining operational scripts. While possessing no direct prior experience with Nu-
+tanix or VMware, eager to leverage a strong software engineering foundation to develop private cloud automation tooling while
+undergoingtrainingtowardNutanixandVMwareplatformadministration
+Education
+BSc(Hons)ComputerScience&Technology,UvaWellassaUniversityofSriLanka. Sept2021–Sept2025
+• CumulativeGPA:3.47/4.00
+• Relevant Areas: Machine Learning, Database Systems, Statistics, Data Structures &
+Algorithms,Robotics,AIoT/IoT,SoftwareEngineering
+DiplomainInformationTechnology,WayambaUniversityofSriLanka. 2019–2020
+• Coursework: .NET,PHP
+Experience
+CogentSolutions™,FullStackSoftwareEngineer Colombo03,SriLanka
+• Cloud Migration & Hybrid Server Management: Managed self-hosted Ubuntu Linux infras- April2025–PRESENT
+tructure on Hetzner VPC before architecting the end-to-end cloud migration to AWS. Provi-
+sioned containerized microservices across high-availability AWS ECS Fargate, ALB, and RDS
+PostgreSQL,establishingmulti-layeredsystemtelemetryviaPrometheus,Grafana,Loki,and
+AWSCloudWatch.
+• CI/CDAutomation&SystemReliability: Authoredend-to-endGitHub/GitLabCI/CDdeploy-
+mentpipelinestoautomatecontainerizedreleaseloopswithzero-downtimeexecution. Stream-
+lined operational workflows by handling asynchronous data streams, reducing task execu-
+tionlatenciestosub-100mstargets.
+• Full-StackBusinessImpact&Performance: EngineeredscalableFastAPIRESTAPIsandre-
+sponsiveNext.jswebinterfaces,turningcomplexbackendlogicintoproductionfeatures. Op-
+timizedPostgreSQLdatabaseschemasandqueryexecution,improvingoverallbackendpro-
+cessing efficiency by over 35% and eliminating 60% of repetitive manual data overhead for
+thebusiness.
+Freelance,SoftwareEngineer|Self-Employed 2022–March2025
+• CustomSoftware&SystemIntegration: BuiltcustomwebapplicationsandRESTAPIsusing
+Java,Python,PHP,andSQL,andwroteBash/Pythonscriptstoautomatedailyserverdeploy-
+mentroutines,reducingmanualsetuptimeby50%acrossclientenvironments.
+Projects
+PoultryFarmSystem(PMS)-Amicroservices-basedpoultryfarmmanagementapplicationwith Projectrepo-backend2
+IoTintegration,whereESP32devicescollectreal-timeenvironmentaldata(temperature,humidity, Projectrepo-frontend2
+ammonia) processed through a Flask-based ingestion service and streamed via Apache Kafka to
+SpringBootmicroservicesfordataaggregation,analytics,andbusinesslogic,withaReactNative
+mobileinterfaceprovidingreal-timemonitoringandalertsforefficientfarmoperations
+• ToolsUsed: SpringBoot,MySQL,Kafka|Flask,MongoDB|ESP32|Expo
+AI-Driven Customer Lead Engagement & Multi-Agent Platform - Developed a web-based full-
+stackautomationapplication. DesignedbackendRESTendpoints,builtresponsiveinteractiveweb
+components, and optimized database queries for multi-tool integration and real-time user work-
+SasanDilantha-Page1of2
+
+--- PAGE 2 ---
+flows.
+• ToolsUsed: React,Python(FastAPI),Docker,AWS(ECS,RDS,ALB),PostgreSQL,Redis
+MappingSugarcaneGrowthStagesUsingUnmannedAerialVehicle(UAV)BasedMulti-spectral: ResearchProject2
+A Case Study in Sri Lanka - Developed machine and deep learning models (TensorFlow, Scikit-
+learn) to solve real-world agricultural problems. Managed end-to-end AI model development
+pipelines, engineering robust intelligent systems for large-scale multispectral UAV data evalu-
+ation.
+• Tools Used: Python, Scikit-learn, TensorFlow | OpenDroneMap, QGIS, GDL, PyQT | DJI Phan-
+tom4Multispectral
+VoltSync- Led the end-to-end machine learning pipeline to predict real-world electricity de- Projectrepo2
+mand and grid shortages. Designed and trained LSTM deep learning models for complex time-
+series forecasting. Developed scalable REST APIs using Flask for real-time model inference, and
+seamlesslyorchestratedcommunicationbetweentheAIagents,databases,andclientapplications
+usingWSO2’sBallerinaframework.
+• ToolsUsed: Front-end: React,Vite|Backend: Ballerina,MySQL,Flask(API),LSTMmodels
+Semi-CentralizedAutomaticWarehousingSystem-AWebots-basedwarehouseautomationsim- Demo2
+ulationusingKUKAYouBotandMQTTforreal-timecoordination. Projectrepo2
+• ToolsUsed: C,C++,Webots,MQTT,ROS
+Skills
+Programming: Python,Java,C/C++,PHP,Golang,React,SpringBoot,Django,Flask,Spring,Expo,Flutter,ROS
+Other: TensorFlow,PyTorch,Scikit-Learn,LangChain,LangGraph,OpenCV,ApacheKafka,PyQT,MySQL,MongoDB,MQTT,Webots,
+GCP
+Certifications
+FundamentalsofMLOps Feb2025
+KodeKloud
+ArtificialIntelligenceinEmbeddedSystems Oct2024
+UniversityofMoratuwa
+AI/MLEngineer-Stage1and2 Jun2022|Feb2024
+SLIIT|SriLankaInstituteofInformationTechnology
+Awards & Competitions
+Top10BestInnovationsintheInnovatewithBallerina 2024
+OrganizedbytheIEEEStudentBranch,UniversityofMoratuwa,incollaborationwithWSO2
+IEEEXtreme 2023,2022,2021
+OrganizedandmanagedbytheIEEEXtremeExecutiveCommittee
+GoogleHashCode 2022
+OrganizedbyGoogle
+Leadership & Extracurricular Activities
+ClubLead,FOSSCommunity-UWU Jun2024-Jun2025
+Chairperson,IEEEIndustryApplicationsSociety Jan2024-Apr2025
+TeamMember,UniversitySLUGCricketTeam 2023/2024
+ProgramTeamMember,LET’sTalkProject Mar2023-Jan2024
+IEEEYoungProfessionals,SriLanka
+References
+Mr. JanakaKapuliyadde Mr. SudarakaSenevirathne
+HeadofMarketing,CodeGenInternational. CommunityLead,FOSSSriLanka.
++94702054044|kjanakachamara@gmail.com +94713009095|sudharakafb@gmail.com
+SasanDilantha-Page2of2

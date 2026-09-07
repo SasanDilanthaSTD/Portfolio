@@ -1,0 +1,91 @@
+--- PAGE 1 ---
+LastupdatedinJanuary2026
+Sasan Dilantha
++ No.2,RajaMawatha,PahalaHaththiniya,Marawila (cid:132) +94719236152 (cid:132) +94771707822
+# sasandilantha@gmail.com (cid:18) sasan-dilantha.me (cid:240) linkedin.com/in/sasan-dilantha § SasanDilantha
+§ SasanDilanthaSTD
+Who am I
+Computer Science graduate and Automation-focused Software Engineer specializing in operational efficiency, sys-
+tem integrations, and infrastructure workflow automation. Highly proficient in Python and Bash scripting, with ex-
+tensive experience developing scalable REST APIs, handling JSON data structures, and deploying containerized work-
+loadsviaDocker. Skilledinleveragingautomatedpipelinesandorchestrationframeworkstostreamlineenterprise
+processes,optimizesystemperformance,andmaintainrobustinfrastructureconfigurationswithinScrumAgiledelivery
+teams.
+Education
+BSc(Hons) Computer Science & Technology, Uva Wellassa University of Sri Sept2021–Oct2025
+Lanka.
+• CumulativeGPA:3.47/4.00
+DiplomainInformationTechnology,WayambaUniversityofSriLanka. 2019–2020
+• Coursework: .NET,PHP
+Experience
+CogentSolutions™,FullStackDeveloper Colombo03,SriLanka
+April2025–PRESENT
+• Developed scalable REST APIs (FastAPI) and automated backend workflows,
+containerizing end-to-end applications with Docker for robust Linux deploy-
+mentstosupportenterprisesystems.
+Projects
+Mapping Sugarcane Growth Stages Using Unmanned Aerial Vehicle (UAV) Based ResearchProject2
+Multi-spectral: ACaseStudyinSriLanka
+• End-to-EndPipelineAutomation:Engineeredafullyautomatedspatialdatapro-
+cessingandinferenceapplication,eliminatingmanualworkflowstraditionallyre-
+quiring standalone photogrammetry tools (ODM) and desktop GIS environments
+(QGIS).
+• AutomatedDataIngestion&Transformation: Builtscript-drivenpipelinesusing
+GDALandPythontoprogrammaticallyprocessrawmultispectralUAVimagery,au-
+tomatingthemathematicalgenerationofNDVIandNDWIvegetationindexlayers.
+• StructuredDataOrchestration:Developedbackgroundtaskstostreamprocessed
+matrixvaluesdirectlyintomachinelearningmodels(TensorFlow/Scikit-learn),auto-
+generatingstandardizedspatialdatastructures(JSON/GeoJSONrepresentations)
+uponexecution.
+• DesktopSystemIntegration: Designedandbuiltaunifiedfrontendinterfaceus-
+ing PyQt to handle continuous processing visibility and render final automated
+geospatialoutputsdirectlyontointeractivemapswithouthumanintervention.
+• Tools Used: Python, Scikit-learn, TensorFlow | OpenDroneMap, QGIS, GDL, PyQT
+|DJIPhantom4Multispectral
+SasanDilantha-Page1of2
+
+--- PAGE 2 ---
+Poultry Farm System (PMS) - A microservices-based poultry farm management ap- Projectrepo-backend2
+plicationwithIoTintegration,whereESP32devicescollectreal-timeenvironmentaldata Projectrepo-frontend2
+(temperature, humidity, ammonia) processed through a Flask-based ingestion service
+and streamed via Apache Kafka to Spring Boot microservices for data aggregation,
+analytics, and business logic, with a React Native mobile interface providing real-time
+monitoringandalertsforefficientfarmoperations
+• ToolsUsed: SpringBoot,MySQL,Kafka|Flask,MongoDB|ESP32|Expo
+Semi-CentralizedAutomaticWarehousingSystem-EngineeredascalableC/C++con- Demo2
+trolarchitectureandrobustMQTTtelemetrynetworktoautomatewarehouserobotics Projectrepo2
+and ensure stable real-time data transmission. Integrated a camera-based sensor net-
+workandodometrydatatoeffectivelysolvecomplexrouting,autonomousnavigation,
+andconnectivitychallengeswithinasimulatedlogisticsenvironment.
+• ToolsUsed: C,C++,Webots,MQTT,ROS
+Skills
+Programming: Python,Java,C/C++,PHP,Golang,React,SpringBoot,Django,Flask,Spring,Expo,Flutter,ROS
+Other: TensorFlow, PyTorch, Scikit-Learn, LangChain, LangGraph, OpenCV, Apache Kafka, PyQT, MySQL, MongoDB,
+MQTT,Webots,GCP
+Certifications
+FundamentalsofMLOps Feb2025
+KodeKloud
+ArtificialIntelligenceinEmbeddedSystems Oct2024
+UniversityofMoratuwa
+AI/MLEngineer-Stage1and2 Jun2022|Feb2024
+SLIIT|SriLankaInstituteofInformationTechnology
+Awards & Competitions
+Top10BestInnovationsintheInnovatewithBallerina 2024
+OrganizedbytheIEEEStudentBranch,UniversityofMoratuwa,incollaborationwithWSO2
+IEEEXtreme 2023,2022,2021
+OrganizedandmanagedbytheIEEEXtremeExecutiveCommittee
+GoogleHashCode 2022
+OrganizedbyGoogle
+Leadership & Extracurricular Activities
+ClubLead,FOSSCommunity-UWU Jun2024-Jun2025
+Chairperson,IEEEIndustryApplicationsSociety Jan2024-Apr2025
+TeamMember,UniversitySLUGCricketTeam 2023/2024
+ProgramTeamMember,LET’sTalkProject Mar2023-Jan2024
+IEEEYoungProfessionals,SriLanka
+References
+Mr. JanakaKapuliyadde Mr. SudarakaSenevirathne
+HeadofMarketing, CommunityLead,
+CodeGenInternational. FOSSSriLanka.
++94702054044 +94713009095
+kjanakachamara@gmail.com sudharakafb@gmail.com
+SasanDilantha-Page2of2

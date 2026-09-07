@@ -1,59 +1,43 @@
 # Design QA
 
-- Source visual truth: `qa/reference-21st-spline.png`
-- Implementation screenshot: `qa/implementation-desktop.png`
-- Combined comparison: `qa/desktop-comparison.png`
-- Mobile implementation: `qa/implementation-mobile.png` and `qa/implementation-mobile-scene.png`
-- Desktop viewport: 1280 × 720 CSS px at device scale factor 1
-- Source pixels: 1280 × 720
-- Implementation pixels: 1280 × 720
-- Mobile viewport: 390 × 844 CSS px; browser content capture measured 375 px wide because of scrollbar chrome
-- State: dark theme, Spline scene fully loaded, initial hero state
+## Visual baseline
 
-**Full-view comparison evidence**
+- Original component reference: `qa/reference-21st-spline.png`
+- Original mobile reference: `qa/reference-21st-spline-mobile.png`
+- Baseline implementation comparison: `qa/desktop-comparison.png`
+- Baseline implementation captures: `qa/implementation-desktop.png`, `qa/implementation-mobile.png`, and `qa/implementation-mobile-scene.png`
+- Current implementation inspected in the Codex in-app browser at 1280 × 720 and 390 × 844 CSS pixels.
 
-The combined image shows the source on the left and implementation on the right at equal pixel dimensions. The implementation preserves the source's black two-column composition, thin neutral border, silver gradient hierarchy, left content/right interactive robot relationship, subdued supporting copy, and large areas of negative space. Portfolio navigation, calls to action, and identity copy are intentional additions required by the brief.
+The reference and the current landing page were compared at the same 1280 × 720 viewport. The refreshed page keeps the selected visual language: a near-black split canvas, thin neutral frame, oversized white and silver editorial type, restrained lime signal color, cursor-responsive Spline robot, and generous negative space. The new journey cards and Odin dialogue use the same border, radius, contrast, and spacing system, so the new choice step reads as part of the original composition.
 
-**Focused region comparison evidence**
+## Flow coverage
 
-The hero was inspected at full size because all relevant typography, border, CTA, and robot details are legible at 1280 × 720. A separate mobile capture verifies heading wrapping, CTA sizing, scene crop, profile links, and the drag affordance at 390 × 844.
+- Landing route chooser: verified Odin welcome, General experience, TechStory journey, navigation links, focus states, and loaded 3D scene.
+- General route: verified hero, Odin guide, statistics, About, Experience, Projects, Skills, Contact, external project links, social links, and résumé download target.
+- TechStory route: verified boot log, oh-my-posh-inspired prompt ribbon, route map, typed command execution, `travel projects`, changing destination content, Odin guidance, and Odin moving from the left to the right layout.
+- Mobile: verified the General and TechStory routes at 390 × 844. Both keep readable type, usable controls, single-column cards, and no horizontal overflow.
+- Reduced motion: animation loops and transitions collapse through `prefers-reduced-motion`.
 
-**Required fidelity surfaces**
+## Findings and fixes
 
-- Fonts and typography: Inter Variable provides the neutral sans-serif hierarchy; Georgia supplies the restrained editorial italic used only for the closing phrase. Weights, line height, and wrapping remain readable at both tested viewports.
-- Spacing and layout rhythm: the hero fits exactly in the 720 px desktop viewport with 32 px side margins. Mobile becomes a vertical narrative with the scene directly after the primary actions.
-- Colors and visual tokens: near-black surfaces, low-contrast neutral borders, silver foregrounds, and the soft white spotlight match the source. Lime is reserved for the small availability state.
-- Image quality and asset fidelity: the original Spline scene is self-hosted and remains interactive. No visual placeholder, custom SVG, or CSS drawing replaces the robot.
-- Copy and content: all generic demo copy was replaced with portfolio-specific identity, capability, and action text based on the current portfolio.
+1. P1 — The TechStory grid initially allowed its implicit row to expand beyond the viewport, which pushed Odin’s guidance below the visible canvas. The stage now uses `minmax(0, 1fr)` and the destination panel owns scrolling. Odin remains visible beside the command deck.
+2. P2 — The landing scene hint and route identifier initially occupied the same bottom-right area. The scene hint now sits above the route identifier.
+3. P2 — A stale development server mixed build and development assets, delaying client animation hydration during the first browser pass. The server was restarted from the current source and all routes were rechecked.
+4. P3 — Next.js reported the documented smooth-scroll annotation warning. The root HTML element now declares `data-scroll-behavior="smooth"`.
 
-**Comparison history**
+## Content integrity
 
-1. Initial browser pass found a P2 above-the-fold overflow: the desktop document measured 1000 px high at a 720 px viewport and hid the summary and actions. Reduced display size and vertical spacing. Post-fix evidence measures a 610 px hero from y=78 to y=688, with a 720 px document and all primary actions visible.
-2. Initial runtime pass found a P0 WebAssembly asset failure that replaced the page with the development error overlay. Pinned the Spline-compatible runtime and self-hosted `process.wasm`. Post-fix evidence shows the robot rendered, the loading state cleared, the drag interaction completed, and zero browser console errors.
+- Graduate wording replaces the old undergraduate description throughout metadata and visible content.
+- Education, GPA, honours result, experience, projects, skills, certifications, awards, and leadership were reconciled from the provided CV variants, LinkedIn, and both GitHub profiles.
+- Home address, phone numbers, and referee contact details are excluded from the public site.
+- The downloadable résumé is a current graduate CV copied to `public/Sasan_Dilantha_CV.pdf`.
 
-**Findings**
+## Verification
 
-- No actionable P0, P1, or P2 findings remain.
-- P3: the exact robot pose changes with scene animation and cursor state, which is expected for the interactive asset.
-
-**Primary interactions tested**
-
-- Spline pointer drag completed successfully.
-- GitHub, LinkedIn, résumé, email, and primary navigation targets were verified in the rendered DOM.
-- Mobile navigation collapse and desktop navigation visibility were verified.
-
-**Console errors checked**
-
-No application errors were present in the final desktop or mobile browser passes.
-
-**Implementation checklist**
-
-- [x] Responsive desktop and mobile composition
-- [x] Self-hosted Spline and WASM assets
-- [x] Loading and failure states
-- [x] Reduced-motion support
-- [x] Keyboard focus treatment
-- [x] Metadata, robots, sitemap, and security headers
-- [x] Production build
+- `npm run check`: passed.
+- `npm run build`: passed with static routes for `/`, `/portfolio`, `/story`, `/robots.txt`, and `/sitemap.xml`.
+- HTTP checks: `/`, `/portfolio`, `/story`, and `/Sasan_Dilantha_CV.pdf` returned 200; the CV returned `application/pdf`.
+- Browser console: no application errors. The Spline runtime emits a harmless internal version synchronization warning while loading the self-hosted scene.
+- Current mobile document width stayed within the viewport and exposed all six destination controls.
 
 final result: passed

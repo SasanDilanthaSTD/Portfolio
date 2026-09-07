@@ -1,0 +1,98 @@
+--- PAGE 1 ---
+Sasan Dilantha
+LastupdatedinJuly2026
++ No.2,RajaMawatha,PahalaHaththiniya,Marawila (cid:132) +94719236152 (cid:132) +94771707822 # sasandilantha@gmail.com
+(cid:18) sasan-dilantha.me (cid:240) linkedin.com/in/sasan-dilantha § SasanDilantha § SasanDilanthaSTD
+Who am I
+SoftwareEngineerpassionateaboutarchitectinghigh-performancebackendsystemsandintegratingintelligentautomationintoen-
+terpriseplatforms. SpecializedindesigningscalableSpringBootmicroservices,high-throughputRESTfulAPIs,andasynchronous
+datapipelinesthatsolvecomplex,real-worldoperationalchallenges. ProficientinJava,Python,andSQL,withhands-onexpertise
+containerizingruntimeenvironmentsviaDockeranddeployingAI-drivensolutions. Drivenbycontinuouslearningandacommit-to-
+production mindset, dedicated to shipping clean, maintainable code within cross-functional Agile Scrum teams to optimize system
+reliabilityandefficiency.
+Education
+BSc(Hons)ComputerScience&Technology,UvaWellassaUniversityofSriLanka. Sept2021–Sept2025
+• CumulativeGPA:3.47/4.00
+• Relevant Areas: Machine Learning, DatabaseSystems, Statistics, DataStructures & Al-
+gorithms,Robotics,AIoT/IoT,SoftwareEngineering
+DiplomainInformationTechnology,WayambaUniversityofSriLanka. 2019–2020
+• Coursework: .NET,PHP
+Experience
+CogentSolutions™,FullStackSoftwareEngineer Colombo03,SriLanka
+• Scalable Backend Architecture & APIs: Architected and deployed production-ready RESTful April2025–PRESENT
+APIs and microservices using Python (FastAPI) and PHP, managing asynchronous data work-
+flows and optimizing database queries (PostgreSQL/MySQL) to boost processing efficiency by
+over35%withzero-downtimeexecution.
+• AI Integration & Modern Web Engineering: Built interactive, full-stack web platforms using
+Next.js, directly integrating multi-agent AI automation workflows (LangGraph, n8n, Make) into
+business operational pipelines to streamline task execution and reduce latency to sub-100 ms
+targets.
+• CloudInfrastructure&Cross-FunctionalDelivery:ManagedDockercontainerizationandCI/CD
+pipelines across self-hosted Linux environments, establishing real-time system observability
+with AWS CloudWatch while collaborating in Agile Scrum teams to eliminate operational bot-
+tlenecks.
+Freelance,SoftwareEngineer|Self-Employed 2022–March2025
+• CustomSoftware&SystemIntegration: DevelopedcustomwebapplicationsandRESTfulAPI
+integrations using Python, PHP, and SQL, authoring automation scripts to reduce client server
+setuptimesby50
+Projects
+AI-DrivenCustomerLeadEngagement&Multi-AgentPlatform-Developedaweb-basedfull-stack
+automation application. Designed backend REST endpoints, built responsive interactive web com-
+ponents,andoptimizeddatabasequeriesformulti-toolintegrationandreal-timeuserworkflows.
+• ToolsUsed: React,Python(FastAPI),Docker,AWS(ECS,RDS,ALB),PostgreSQL,Redis
+MappingSugarcaneGrowthStagesUsingUnmannedAerialVehicle(UAV)BasedMulti-spectral: ResearchProject2
+A Case Study in Sri Lanka - Developed machine and deep learning models (TensorFlow, Scikit-
+learn) to solve real-world agricultural problems. Managed end-to-end AI model development
+pipelines, engineering robust intelligent systems for large-scale multispectral UAV data evalua-
+tion.
+• ToolsUsed: Python,Scikit-learn,TensorFlow|OpenDroneMap,QGIS,GDL,PyQT|DJIPhantom
+SasanDilantha-Page1of2
+
+--- PAGE 2 ---
+4Multispectral
+Semi-Centralized Automatic Warehousing System - A Webots-based warehouse automation sim- Demo2
+ulationusingKUKAYouBotandMQTTforreal-timecoordination. Projectrepo2
+• ToolsUsed: C,C++,Webots,MQTT,ROS
+VoltSync- Led the end-to-end machine learning pipeline to predict real-world electricity demand Projectrepo2
+andgridshortages. DesignedandtrainedLSTMdeeplearningmodelsforcomplextime-seriesfore-
+casting. DevelopedscalableRESTAPIsusingFlaskforreal-timemodelinference,andseamlesslyor-
+chestratedcommunicationbetweentheAIagents,databases,andclientapplicationsusingWSO2’s
+Ballerinaframework.
+• ToolsUsed: Front-end: React,Vite|Backend: Ballerina,MySQL,Flask(API),LSTMmodels
+Poultry Farm System (PMS) - Developed a microservices-based IoT data platform orchestrating Projectrepo-backend2
+real-timetelemetryingestionfromESP32sensors. Engineeredhigh-throughputstreamingdatapipelines Projectrepo-frontend2
+using Apache Kafka, processing and aggregating concurrent data metrics for analytics via Python
+(Flask)andSpringBootservices.
+• ToolsUsed: SpringBoot,MySQL,Kafka|Flask,MongoDB|ESP32|Expo
+Skills
+Backend&Scripting: Java,SpringBoot,Python(FastAPI,Flask),C/C++,Bash/LinuxShellScripting,PHP
+AI & Automation: AI-Driven Workflows, LLM Agent Orchestration (LangGraph, LangChain), n8n, Make, REST API Integrations, Async
+Processing
+Databases&DataStreaming: PostgreSQL,MySQL,MSSQL/SQL,MongoDB,Redis,ApacheKafka
+Cloud,DevOps&Runtime: Docker,Containerization,Azure,AWS(ECSFargate,S3,RDS,CloudWatch),LinuxCLI,Git,CI/CDPipelines,
+Agile/Scrum
+Certifications
+FundamentalsofMLOps Feb2025
+KodeKloud
+ArtificialIntelligenceinEmbeddedSystems Oct2024
+UniversityofMoratuwa
+AI/MLEngineer-Stage1and2 Jun2022|Feb2024
+SLIIT|SriLankaInstituteofInformationTechnology
+Awards & Competitions
+Top10BestInnovationsintheInnovatewithBallerina 2024
+OrganizedbytheIEEEStudentBranch,UniversityofMoratuwa,incollaborationwithWSO2
+IEEEXtreme 2023,2022,2021
+OrganizedandmanagedbytheIEEEXtremeExecutiveCommittee
+GoogleHashCode 2022
+OrganizedbyGoogle
+Leadership & Extracurricular Activities
+ClubLead,FOSSCommunity-UWU Jun2024-Jun2025
+Chairperson,IEEEIndustryApplicationsSociety Jan2024-Apr2025
+TeamMember,UniversitySLUGCricketTeam 2023/2024
+ProgramTeamMember,LET’sTalkProject Mar2023-Jan2024
+IEEEYoungProfessionals,SriLanka
+References
+Mr. JanakaKapuliyadde Mr. SudarakaSenevirathne
+HeadofMarketing,CodeGenInternational. CommunityLead,FOSSSriLanka.
++94702054044|kjanakachamara@gmail.com +94713009095|sudharakafb@gmail.com
+SasanDilantha-Page2of2

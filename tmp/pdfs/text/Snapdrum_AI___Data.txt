@@ -1,0 +1,93 @@
+--- PAGE 1 ---
+LastupdatedinJuly2026
+Sasan Dilantha
++ No.2,RajaMawatha,PahalaHaththiniya,Marawila (cid:132) +94719236152 (cid:132) +94771707822
+# sasandilantha@gmail.com (cid:18) sasan-dilantha.me (cid:240) linkedin.com/in/sasan-dilantha § SasanDilantha
+§ SasanDilanthaSTD
+Who am I
+Computer Science graduate and Applied AI/Data Engineer specializing in building and deploying production-grade
+AI systems, real-time data pipelines, and backend microservices. Highly proficient in Python and REST API devel-
+opment (FastAPI/Flask), with proven experience orchestrating agentic AI workflows (LangGraph/LangChain), ad-
+vanced RAG architectures, and custom tool integrations (MCP). Skilled in constructing event-driven data stream-
+ing pipelines with Apache Kafka, managing relational databases (PostgreSQL/SQL), and containerizing services via
+Dockerforcloudenvironments(AWS/GCP).Experiencedinimplementingoutputvalidation,evaluationframeworks,
+andAWSCloudWatchperformancemonitoringtoensureproductionsystemreliabilityandobservability.
+Education
+BSc(Hons) Computer Science & Technology, Uva Wellassa University of Sri Sept2021–Oct2025
+Lanka.
+• CumulativeGPA:3.47/4.00
+• RelevantAreas:MachineLearning,DatabaseSystems,Statistics,DataStruc-
+tures&Algorithms,Robotics,AIoT/IoT,SoftwareEngineering
+DiplomainInformationTechnology,WayambaUniversityofSriLanka. 2019–2020
+• Coursework: .NET,PHP
+Experience
+CogentSolutions™,FullStackSoftwareEngineer Colombo03,SriLanka
+April2025–PRESENT
+• Designed and built end-to-end, automated machine learning pipelines using
+Python, implementing structured and unstructured data ingestion and prepro-
+cessingworkflowswithvector/NoSQLdatabasestosupportadvancedRAGap-
+plicationlayersandsemanticsearchretrieval.
+• DevelopedscalableRESTAPIsviaFastAPItofacilitatetoolorchestrationforcom-
+plex agentic AI systems, implementing model evaluation inputs, data integra-
+tions, and robust real-time feature streams backed by optimized PostgreSQL ar-
+chitectures.
+• Engineeredcontainerizedcloud-nativeservicesandevent-drivendataprocess-
+ing environments using Docker and Kubernetes, leveraging AWS infrastructure
+(AmazonS3,AWSFargate)tooptimizeproductionMLworkflowsforperformance
+tuning, model monitoring, and continuous stability within a Scrum Agile delivery
+team.
+Projects
+Mapping Sugarcane Growth Stages Using Unmanned Aerial Vehicle (UAV) Based ResearchProject2
+Multi-spectral: A Case Study in Sri Lanka - Developed machine and deep learning
+models (TensorFlow, Scikit-learn) to solve real-world agricultural problems. Man-
+aged end-to-end AI model development pipelines, engineering robust intelligent
+systemsforlarge-scalemultispectralUAVdataevaluation.
+• Tools Used: Python, Scikit-learn, TensorFlow | OpenDroneMap, QGIS, GDL, PyQT
+|DJIPhantom4Multispectral
+SasanDilantha-Page1of2
+
+--- PAGE 2 ---
+CatandDogImageClassificationModel(SVM)-BuiltanSVM-basedimageclassifica- Projectrepo2
+tionpipelinewithfeatureextraction,preprocessing,andaccuratepredictionmodeling.
+• ToolsUsed: Python,Scikit-learn,NumPy,Pandas,OpenCV
+VoltSync- Led the end-to-end machine learning pipeline to predict real-world elec- Projectrepo2
+tricity demand and grid shortages. Designed and trained LSTM deep learning mod-
+elsforcomplextime-seriesforecasting. DevelopedscalableRESTAPIsusingFlaskfor
+real-time model inference, and seamlessly orchestrated communication between the
+AIagents,databases,andclientapplicationsusingWSO2’sBallerinaframework.
+• ToolsUsed: Front-end: React,Vite|Backend: Ballerina,MySQL,Flask(API),LSTM
+models
+PoultryFarmSystem(PMS)-Developedamicroservices-basedIoTdataplatformor- Projectrepo-backend2
+chestratingreal-timetelemetryingestionfromESP32sensors. Engineeredhigh-throughput Projectrepo-frontend2
+streamingdatapipelinesusingApacheKafka,processingandaggregatingconcurrent
+datametricsforanalyticsviaPython(Flask)andSpringBootservices.
+• ToolsUsed: SpringBoot,MySQL,Kafka|Flask,MongoDB|ESP32|Expo
+Skills
+Programming: Python,Java,C/C++,PHP,Golang,React,SpringBoot,Django,Flask,Spring,Expo,Flutter,ROS
+Other: TensorFlow, PyTorch, Scikit-Learn, LangChain, LangGraph, OpenCV, Apache Kafka, PyQT, MySQL, MongoDB,
+MQTT,Webots,GCP,ChromaDB
+Certifications
+FundamentalsofMLOps Feb2025
+KodeKloud
+ArtificialIntelligenceinEmbeddedSystems Oct2024
+UniversityofMoratuwa
+AI/MLEngineer-Stage1and2 Jun2022|Feb2024
+SLIIT|SriLankaInstituteofInformationTechnology
+Awards & Competitions
+Top10BestInnovationsintheInnovatewithBallerina 2024
+OrganizedbytheIEEEStudentBranch,UniversityofMoratuwa,incollaborationwithWSO2
+IEEEXtreme 2023,2022,2021
+OrganizedandmanagedbytheIEEEXtremeExecutiveCommittee
+GoogleHashCode 2022
+OrganizedbyGoogle
+Leadership & Extracurricular Activities
+ClubLead,FOSSCommunity-UWU Jun2024-Jun2025
+Chairperson,IEEEIndustryApplicationsSociety Jan2024-Apr2025
+TeamMember,UniversitySLUGCricketTeam 2023/2024
+ProgramTeamMember,LET’sTalkProject Mar2023-Jan2024
+IEEEYoungProfessionals,SriLanka
+References
+Mr. JanakaKapuliyadde Mr. SudarakaSenevirathne
+HeadofMarketing,CodeGenInternational. CommunityLead,FOSSSriLanka.
++94702054044|kjanakachamara@gmail.com +94713009095|sudharakafb@gmail.com
+SasanDilantha-Page2of2
