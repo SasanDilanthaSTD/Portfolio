@@ -5,13 +5,17 @@ import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   Check,
-  ChevronRight,
+  CornerDownLeft,
   Download,
   ExternalLink,
+  GitBranch,
   Mail,
   Map,
-  Send,
+  Maximize2,
+  Minus,
   TerminalSquare,
+  Wifi,
+  X,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { SiteHeader } from "@/components/site-header";
@@ -55,9 +59,9 @@ export function TechStory() {
   const [transitionIndex, setTransitionIndex] = useState(0);
   const [odinLayout, setOdinLayout] = useState(0);
   const [history, setHistory] = useState<LogEntry[]>([
-    { id: 1, output: "ODIN NAVIGATION CORE 2.5.1", tone: "muted" },
-    { id: 2, output: "Portfolio coordinates verified · 6 destinations available", tone: "success" },
-    { id: 3, output: "Try ‘travel about’ or type ‘help’ to see every command." },
+    { id: 1, output: "Odin Shell 2.5.1 (x86_64-web)\nCopyright (c) 2026 Sasan Dilantha", tone: "muted" },
+    { id: 2, command: "odinctl mount portfolio --guest", output: "mount: /story ready · route table: 6 entries", tone: "success" },
+    { id: 3, output: "Run `help` to list commands. Tab completes a route; ↑ recalls the last command." },
   ]);
   const commandHistory = useRef<string[]>([]);
   const logEndRef = useRef<HTMLDivElement>(null);
@@ -169,44 +173,68 @@ export function TechStory() {
         <div className="command-deck">
           <div className="terminal-window" aria-label="Odin command deck">
             <div className="terminal-bar">
-              <div className="terminal-controls" aria-hidden="true"><i /><i /><i /></div>
-              <div className="terminal-title"><TerminalSquare size={14} /> odin@sasan · techstory</div>
-              <div className="terminal-status"><span /> online</div>
+              <div className="terminal-app" aria-hidden="true"><TerminalSquare size={13} strokeWidth={1.7} /><span>Terminal</span></div>
+              <div className="terminal-title">odin@sasan: ~/portfolio/{destination}</div>
+              <div className="terminal-window-actions" aria-hidden="true">
+                <span><Minus size={13} /></span>
+                <span><Maximize2 size={10} /></span>
+                <span><X size={13} /></span>
+              </div>
             </div>
 
-            <div className="prompt-ribbon" aria-label="Current terminal location">
-              <span className="prompt-ribbon__user">ODIN</span>
-              <span className="prompt-ribbon__machine">portfolio</span>
-              <span className="prompt-ribbon__path">~/{destination}</span>
-              <span className="prompt-ribbon__branch">graduate</span>
-              <span className="prompt-ribbon__time">LIVE</span>
+            <div className="terminal-session-strip" aria-label="Current terminal session">
+              <span className="terminal-session-strip__state"><Wifi size={10} /> connected</span>
+              <span>profile: visitor</span>
+              <span>tty: odin-01</span>
+              <span className="terminal-session-strip__secure">local session</span>
             </div>
 
-            <div className="terminal-log" aria-live="polite">
-              {history.slice(-5).map((entry) => (
-                <div className={`terminal-entry terminal-entry--${entry.tone ?? "default"}`} key={entry.id}>
-                  {entry.command && <p><span>➜</span> <b>~/{destination}</b> {entry.command}</p>}
-                  <output>{entry.output}</output>
+            <div className="terminal-screen">
+              <div className="terminal-log" aria-live="polite">
+                {history.slice(-6).map((entry) => (
+                  <div className={`terminal-entry terminal-entry--${entry.tone ?? "default"}`} key={entry.id}>
+                    {entry.command && (
+                      <p className="terminal-command-line">
+                        <span className="terminal-command-line__prompt">❯</span>
+                        <span>{entry.command}</span>
+                      </p>
+                    )}
+                    <output>{entry.output}</output>
+                  </div>
+                ))}
+                <div ref={logEndRef} />
+              </div>
+
+              <form className="terminal-form" onSubmit={onSubmit}>
+                <div className="terminal-prompt-context" aria-hidden="true">
+                  <span className="terminal-prompt-context__user">odin@sasan</span>
+                  <span className="terminal-prompt-context__path">~/portfolio/{destination}</span>
+                  <span className="terminal-prompt-context__branch"><GitBranch size={10} /> main</span>
                 </div>
-              ))}
-              <div ref={logEndRef} />
+                <div className="terminal-input-line">
+                  <span className="terminal-input-line__prompt" aria-hidden="true">❯</span>
+                  <label className="sr-only" htmlFor="odin-command">Enter a TechStory command</label>
+                  <input
+                    id="odin-command"
+                    value={input}
+                    onChange={(event) => setInput(event.target.value)}
+                    onKeyDown={onKeyDown}
+                    placeholder="travel projects"
+                    autoComplete="off"
+                    spellCheck={false}
+                    data-testid="story-command"
+                  />
+                  <span className="terminal-enter-hint" aria-hidden="true"><CornerDownLeft size={11} /> enter</span>
+                  <button className="sr-only" type="submit">Run command</button>
+                </div>
+              </form>
             </div>
 
-            <form className="terminal-form" onSubmit={onSubmit}>
-              <ChevronRight size={18} aria-hidden="true" />
-              <label className="sr-only" htmlFor="odin-command">Enter a TechStory command</label>
-              <input
-                id="odin-command"
-                value={input}
-                onChange={(event) => setInput(event.target.value)}
-                onKeyDown={onKeyDown}
-                placeholder="travel projects"
-                autoComplete="off"
-                spellCheck={false}
-                data-testid="story-command"
-              />
-              <button type="submit" aria-label="Run command"><Send size={16} /></button>
-            </form>
+            <div className="terminal-statusbar" aria-hidden="true">
+              <span>odin-zsh</span>
+              <span>UTF-8</span>
+              <span>Ln 1, Col {Math.max(input.length + 1, 1)}</span>
+            </div>
           </div>
 
           <div className="story-workspace">

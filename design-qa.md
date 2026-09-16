@@ -1,43 +1,66 @@
-# Design QA
+# Design QA — TechStory terminal retouch
 
-## Visual baseline
+## Comparison target
 
-- Original component reference: `qa/reference-21st-spline.png`
-- Original mobile reference: `qa/reference-21st-spline-mobile.png`
-- Baseline implementation comparison: `qa/desktop-comparison.png`
-- Baseline implementation captures: `qa/implementation-desktop.png`, `qa/implementation-mobile.png`, and `qa/implementation-mobile-scene.png`
-- Current implementation inspected in the Codex in-app browser at 1280 × 720 and 390 × 844 CSS pixels.
+- Source visual truth:
+  - `D:\Portfolio\qa\terminal-reference-powerline.png` (326 × 209 px)
+  - `D:\Portfolio\qa\terminal-reference-xfce.png` (587 × 360 px)
+- Rendered implementation: `http://localhost:3000/story`, captured and inspected in the Codex in-app Browser.
+- Desktop viewport: 1280 × 720 CSS px at device scale 1.
+- Mobile viewport: 390 × 844 CSS px at device scale 1.
+- State: TechStory route map after an executed `travel projects` command and a `help` command.
+- Density normalization: the two references were judged at native size; the implementation was captured at CSS-pixel scale 1. Because the references show terminal windows rather than this portfolio's complete page, comparison focused on the terminal region and its interaction state.
 
-The reference and the current landing page were compared at the same 1280 × 720 viewport. The refreshed page keeps the selected visual language: a near-black split canvas, thin neutral frame, oversized white and silver editorial type, restrained lime signal color, cursor-responsive Spline robot, and generous negative space. The new journey cards and Odin dialogue use the same border, radius, contrast, and spacing system, so the new choice step reads as part of the original composition.
+## Full-view comparison evidence
 
-## Flow coverage
+The implementation now carries the same visual hierarchy as the source windows: a thin neutral title bar, centered shell path, conventional window controls, a nearly black terminal surface, compact monospaced output, restrained cyan/green success color, and a shell prompt anchored near the bottom. The portfolio robot and route content remain outside the terminal surface, so the console reads as a real application window inside the larger TechStory composition.
 
-- Landing route chooser: verified Odin welcome, General experience, TechStory journey, navigation links, focus states, and loaded 3D scene.
-- General route: verified hero, Odin guide, statistics, About, Experience, Projects, Skills, Contact, external project links, social links, and résumé download target.
-- TechStory route: verified boot log, oh-my-posh-inspired prompt ribbon, route map, typed command execution, `travel projects`, changing destination content, Odin guidance, and Odin moving from the left to the right layout.
-- Mobile: verified the General and TechStory routes at 390 × 844. Both keep readable type, usable controls, single-column cards, and no horizontal overflow.
-- Reduced motion: animation loops and transitions collapse through `prefers-reduced-motion`.
+The desktop capture confirmed that the terminal remains the dominant functional region without overwhelming Odin. The mobile capture confirmed that the title truncates safely, the window controls remain visible, the log becomes independently scrollable, and the prompt stays usable without horizontal overflow.
 
-## Findings and fixes
+## Focused region comparison evidence
 
-1. P1 — The TechStory grid initially allowed its implicit row to expand beyond the viewport, which pushed Odin’s guidance below the visible canvas. The stage now uses `minmax(0, 1fr)` and the destination panel owns scrolling. Odin remains visible beside the command deck.
-2. P2 — The landing scene hint and route identifier initially occupied the same bottom-right area. The scene hint now sits above the route identifier.
-3. P2 — A stale development server mixed build and development assets, delaying client animation hydration during the first browser pass. The server was restarted from the current source and all routes were rechecked.
-4. P3 — Next.js reported the documented smooth-scroll annotation warning. The root HTML element now declares `data-scroll-behavior="smooth"`.
+The terminal chrome, output buffer, prompt, input line, and status bar were inspected at both viewports. These details needed focused review because the supplied references depend on small typography, tight vertical rhythm, and convincing OS-window proportions.
 
-## Content integrity
+## Required fidelity surfaces
 
-- Graduate wording replaces the old undergraduate description throughout metadata and visible content.
-- Education, GPA, honours result, experience, projects, skills, certifications, awards, and leadership were reconciled from the provided CV variants, LinkedIn, and both GitHub profiles.
-- Home address, phone numbers, and referee contact details are excluded from the public site.
-- The downloadable résumé is a current graduate CV copied to `public/Sasan_Dilantha_CV.pdf`.
+- **Fonts and typography:** Uses a terminal-first stack (Cascadia Code, JetBrains Mono, Fira Code, Consolas, monospace), with 10–11 px output and UI labels, compact line height, and restrained weight. The desktop text was increased after the first comparison so it remains legible at the wider layout.
+- **Spacing and layout rhythm:** 32 px title bar, 26 px session strip, 208 px minimum terminal screen, and 22 px status bar reproduce the compact vertical density of the references. Borders and corners stay square and controlled.
+- **Colors and visual tokens:** Near-black terminal surface, charcoal window chrome, cool gray copy, muted teal success text, desaturated blue path/branch segments, and red reserved for command errors. No glossy gradients, neon bloom, or toy-like traffic-light dots remain in the terminal.
+- **Image quality and asset fidelity:** No raster asset was needed inside the terminal. Window actions and status symbols use Lucide icons; no custom SVG, emoji, or decorative placeholder asset is used.
+- **Copy and content:** Output is portfolio-specific but follows real shell phrasing: mounted route table, tty/session data, command echo, route feedback, and shell/status metadata.
 
-## Verification
+## Findings and comparison history
 
-- `npm run check`: passed.
-- `npm run build`: passed with static routes for `/`, `/portfolio`, `/story`, `/robots.txt`, and `/sitemap.xml`.
-- HTTP checks: `/`, `/portfolio`, `/story`, and `/Sasan_Dilantha_CV.pdf` returned 200; the CV returned `application/pdf`.
-- Browser console: no application errors. The Spline runtime emits a harmless internal version synchronization warning while loading the self-hosted scene.
-- Current mobile document width stayed within the viewport and exposed all six destination controls.
+### Iteration 1
+
+- **[P2] Terminal type was too small at desktop width.**
+  - Location: terminal output, prompt, title, and status bar.
+  - Evidence: the first 1280 × 720 capture made command output materially less readable than both references.
+  - Impact: reduced realism and made the console feel decorative.
+  - Fix: increased title/app labels to 11 px, session metadata to 9 px, output to 10 px, prompt/input to 10–11 px, and status text to 9 px; increased terminal screen height to preserve spacing.
+  - Post-fix evidence: the second desktop capture shows readable command output and prompt hierarchy while retaining the dense terminal character.
+
+### Final pass
+
+- No actionable P0, P1, or P2 differences remain.
+- The references contain different operating-system chrome and standalone-window proportions; the implementation intentionally adapts those cues to the existing split TechStory layout.
+- The only console warning observed was a Next.js hot-module update message during CSS refresh; no application errors were present.
+
+## Primary interactions tested
+
+- Entered `travel projects`; the console echoed the command, printed success output, moved the destination to Build archive, and updated Odin's guidance.
+- Entered `help`; the console restored the route map and current path.
+- Confirmed responsive title truncation, internal log scrolling, and command input visibility at 390 × 844.
+- Confirmed desktop composition at 1280 × 720.
+
+## Implementation checklist
+
+- [x] Replace decorative traffic-light chrome with restrained desktop terminal controls.
+- [x] Replace oversized rainbow ribbon with a compact shell context prompt.
+- [x] Present command history as a real terminal buffer.
+- [x] Keep keyboard execution, Tab completion, and previous-command recall.
+- [x] Add realistic session and status metadata.
+- [x] Verify desktop and mobile behavior.
+- [x] Run lint, TypeScript, and production build.
 
 final result: passed
