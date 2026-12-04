@@ -1,271 +1,60 @@
 "use client";
-
-import { FormEvent, KeyboardEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type FormEvent, type KeyboardEvent, type ReactNode, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowUpRight,
-  Check,
-  CornerDownLeft,
-  Download,
-  ExternalLink,
-  GitBranch,
-  Mail,
-  Map,
-  Maximize2,
-  Minus,
-  TerminalSquare,
-  Wifi,
-  X,
-} from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, Check, Download, ExternalLink, Mail, ArrowRight, Command, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { SplineScene } from "@/components/ui/spline-scene";
-import {
-  destinations,
-  experience,
-  leadership,
-  profile,
-  projects,
-  recognition,
-  skillGroups,
-  type StoryDestination,
-} from "@/data/portfolio";
-
+import { callOdin } from "@/components/odin-companion";
+import { destinations, experience, leadership, profile, projects, recognition, skillGroups, type StoryDestination } from "@/data/portfolio";
 type ActiveDestination = StoryDestination | "map";
-type LogEntry = { id: number; command?: string; output: string; tone?: "success" | "error" | "muted" };
+type LogEntry = {command: string; output: string};
 
-const odinGuidance: Record<ActiveDestination, string> = {
-  map: "Your chart is loaded. Type a travel command or use one of the destination cards.",
-  about: "Origin reached. This chapter explains the graduate behind the systems and what drives his work.",
-  experience: "Field log open. Here’s where production constraints turned into measurable engineering outcomes.",
-  projects: "Build archive unlocked. Each entry connects a real problem to a working technical system.",
-  skills: "Systems map online. Read this as connected capability, not a bag of keywords.",
-  contact: "Comms deck ready. You can reach Sasan directly or continue through either GitHub profile.",
-  cv: "Cargo located. The current graduate résumé is ready to open or download.",
-};
-
-const transitionPresets = [
-  { x: 42, y: 0, scale: 0.985, filter: "blur(8px)" },
-  { x: -42, y: 0, scale: 0.985, filter: "blur(8px)" },
-  { x: 0, y: 34, scale: 0.97, filter: "blur(7px)" },
-  { x: 0, y: -24, scale: 1.02, filter: "blur(9px)" },
-];
-
-export function TechStory() {
-  const router = useRouter();
-  const reduceMotion = useReducedMotion();
-  const [destination, setDestination] = useState<ActiveDestination>("map");
-  const [input, setInput] = useState("");
-  const [transitionIndex, setTransitionIndex] = useState(0);
-  const [odinLayout, setOdinLayout] = useState(0);
-  const [history, setHistory] = useState<LogEntry[]>([
-    { id: 1, output: "Odin Shell 2.5.1 (x86_64-web)\nCopyright (c) 2026 Sasan Dilantha", tone: "muted" },
-    { id: 2, command: "odinctl mount portfolio --guest", output: "mount: /story ready · route table: 6 entries", tone: "success" },
-    { id: 3, output: "Run `help` to list commands. Tab completes a route; ↑ recalls the last command." },
-  ]);
-  const commandHistory = useRef<string[]>([]);
-  const logEndRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    logEndRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
-  }, [history, reduceMotion]);
-
-  const suggestedCommands = useMemo(() => destinations.map((item) => item.command), []);
-
-  function travel(next: ActiveDestination, command: string, output: string) {
-    setDestination(next);
-    setTransitionIndex((value) => value + 1);
-    setOdinLayout((current) => {
-      const candidate = Math.floor(Math.random() * 4);
-      return candidate === current ? (candidate + 1) % 4 : candidate;
-    });
-    setHistory((items) => [...items, { id: Date.now(), command, output, tone: "success" }]);
+export function TechStory(){
+ const router=useRouter();
+ const [destination,setDestination]=useState<ActiveDestination>("map");
+ const [input,setInput]=useState("");
+ const [history,setHistory]=useState<LogEntry[]>([{command:"hello",output:"Welcome to TechStory. Choose a chapter or type a command."}]);
+ const commands=useRef<string[]>([]);
+ const historyIndex=useRef(0);
+ const panel=useRef<HTMLDivElement>(null);
+ function executeCommand(raw:string){
+  const command=raw.trim().toLowerCase().replace(/\s+/g," ");
+  if(!command)return;
+  commands.current.push(command);historyIndex.current=commands.current.length;
+  let output="";
+  if(command==="clear"){setHistory([]);setInput("");return;}
+  if(["home","exit"].includes(command)){router.push("/");return;}
+  if(["general","portfolio"].includes(command)){router.push("/portfolio");return;}
+  if(["odin","play","fetch","dance","follow","park"].includes(command)){
+   callOdin(command==="fetch"?"fetch":command==="dance"?"dance":command==="follow"?"follow":command==="park"?"park":"hello");
+   output="Odin is on it. Use the companion controls or press Esc to park him.";
+  }else if(["help","map","ls","destinations"].includes(command)){setDestination("map");output="Six chapters. Your order. Try: travel projects, travel about, or play.";}
+  else if(["whoami","status"].includes(command)){output=`${profile.name} / ${profile.role} / ${profile.location}`;}
+  else{
+   const name=command.replace(/^(travel|cd|open|go|download)\s+/,"").replace(/^to\s+/,"");
+   const match=destinations.find(item=>item.id===(name==="project"?"projects":name==="skill"?"skills":name));
+   if(match){setDestination(match.id);output=`${match.label} opened. ${match.description}`;if(match.id==="cv"&&command.startsWith("download")){const link=document.createElement("a");link.href=profile.links.cv;link.download="Sasan_Dilantha_CV.pdf";link.click();}}
+   else output=`No command called “${command}”. Try help, travel projects, or play.`;
   }
-
-  function executeCommand(rawCommand: string) {
-    const command = rawCommand.trim().toLowerCase().replace(/\s+/g, " ");
-    if (!command) return;
-    commandHistory.current.push(command);
-
-    if (command === "clear") {
-      setHistory([]);
-      setInput("");
-      return;
-    }
-    if (["help", "destinations", "map", "ls"].includes(command)) {
-      travel("map", command, "Route map restored · choose any travel command below.");
-      setInput("");
-      return;
-    }
-    if (["home", "exit", "route home"].includes(command)) {
-      router.push("/");
-      return;
-    }
-    if (["general", "route general", "open portfolio"].includes(command)) {
-      router.push("/portfolio");
-      return;
-    }
-
-    const requested = command.replace(/^(travel|cd|open|go)\s+/, "").replace(/^to\s+/, "");
-    const normalized = requested === "project" ? "projects" : requested === "skill" ? "skills" : requested;
-    const match = destinations.find((item) => item.id === normalized);
-
-    if (match) {
-      travel(match.id, command, `${match.label} reached · ${match.description}`);
-      if (match.id === "cv" && command.includes("download")) {
-        const link = document.createElement("a");
-        link.href = profile.links.cv;
-        link.download = "Sasan_Dilantha_CV.pdf";
-        link.click();
-      }
-    } else if (command === "whoami" || command === "status") {
-      setHistory((items) => [...items, { id: Date.now(), command, output: `${profile.name} · ${profile.role} · ${profile.location}`, tone: "success" }]);
-    } else {
-      setHistory((items) => [...items, { id: Date.now(), command, output: `Command not found: ${command}. Try ‘help’.`, tone: "error" }]);
-    }
-    setInput("");
-  }
-
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    executeCommand(input);
-  }
-
-  function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "Tab") {
-      event.preventDefault();
-      const match = [...suggestedCommands, "help", "clear", "home", "general"].find((item) => item.startsWith(input.toLowerCase()));
-      if (match) setInput(match);
-    }
-    if (event.key === "ArrowUp") {
-      const latest = commandHistory.current.at(-1);
-      if (latest) setInput(latest);
-    }
-  }
-
-  const transition = transitionPresets[transitionIndex % transitionPresets.length];
-
-  return (
-    <main className="story-shell">
-      <SiteHeader mode="story" className="story-header" />
-      <section className={`story-stage story-stage--layout-${odinLayout}`}>
-        <motion.aside
-          className="story-odin"
-          animate={reduceMotion ? undefined : { y: [0, odinLayout % 2 ? 8 : -7, 0], rotate: [0, odinLayout % 2 ? 0.35 : -0.35, 0] }}
-          transition={{ duration: 5 + odinLayout, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <SplineScene scene="/assets/robot.splinecode" />
-          <div className="story-odin__fade" aria-hidden="true" />
-          <AnimatePresence mode="wait">
-            <motion.div
-              className="odin-dialogue odin-dialogue--story"
-              key={`${destination}-${transitionIndex}`}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-            >
-              <span>ODIN // {destination.toUpperCase()}</span>
-              <p>{odinGuidance[destination]}</p>
-            </motion.div>
-          </AnimatePresence>
-        </motion.aside>
-
-        <div className="command-deck">
-          <div className="terminal-window" aria-label="Odin command deck">
-            <div className="terminal-bar">
-              <div className="terminal-app" aria-hidden="true"><TerminalSquare size={13} strokeWidth={1.7} /><span>Terminal</span></div>
-              <div className="terminal-title">odin@sasan: ~/portfolio/{destination}</div>
-              <div className="terminal-window-actions" aria-hidden="true">
-                <span><Minus size={13} /></span>
-                <span><Maximize2 size={10} /></span>
-                <span><X size={13} /></span>
-              </div>
-            </div>
-
-            <div className="terminal-session-strip" aria-label="Current terminal session">
-              <span className="terminal-session-strip__state"><Wifi size={10} /> connected</span>
-              <span>profile: visitor</span>
-              <span>tty: odin-01</span>
-              <span className="terminal-session-strip__secure">local session</span>
-            </div>
-
-            <div className="terminal-screen">
-              <div className="terminal-log" aria-live="polite">
-                {history.slice(-6).map((entry) => (
-                  <div className={`terminal-entry terminal-entry--${entry.tone ?? "default"}`} key={entry.id}>
-                    {entry.command && (
-                      <p className="terminal-command-line">
-                        <span className="terminal-command-line__prompt">❯</span>
-                        <span>{entry.command}</span>
-                      </p>
-                    )}
-                    <output>{entry.output}</output>
-                  </div>
-                ))}
-                <div ref={logEndRef} />
-              </div>
-
-              <form className="terminal-form" onSubmit={onSubmit}>
-                <div className="terminal-prompt-context" aria-hidden="true">
-                  <span className="terminal-prompt-context__user">odin@sasan</span>
-                  <span className="terminal-prompt-context__path">~/portfolio/{destination}</span>
-                  <span className="terminal-prompt-context__branch"><GitBranch size={10} /> main</span>
-                </div>
-                <div className="terminal-input-line">
-                  <span className="terminal-input-line__prompt" aria-hidden="true">❯</span>
-                  <label className="sr-only" htmlFor="odin-command">Enter a TechStory command</label>
-                  <input
-                    id="odin-command"
-                    value={input}
-                    onChange={(event) => setInput(event.target.value)}
-                    onKeyDown={onKeyDown}
-                    placeholder="travel projects"
-                    autoComplete="off"
-                    spellCheck={false}
-                    data-testid="story-command"
-                  />
-                  <span className="terminal-enter-hint" aria-hidden="true"><CornerDownLeft size={11} /> enter</span>
-                  <button className="sr-only" type="submit">Run command</button>
-                </div>
-              </form>
-            </div>
-
-            <div className="terminal-statusbar" aria-hidden="true">
-              <span>odin-zsh</span>
-              <span>UTF-8</span>
-              <span>Ln 1, Col {Math.max(input.length + 1, 1)}</span>
-            </div>
-          </div>
-
-          <div className="story-workspace">
-            <div className="story-workspace__rail">
-              <div><span>Current destination</span><strong>{destination === "map" ? "Route map" : destinations.find((item) => item.id === destination)?.label}</strong></div>
-              <button onClick={() => executeCommand("help")}><Map size={15} /> Map</button>
-            </div>
-            <AnimatePresence mode="wait">
-              <motion.div
-                className="story-panel"
-                key={`${destination}-${transitionIndex}`}
-                initial={reduceMotion ? false : { opacity: 0, ...transition }}
-                animate={{ opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }}
-                exit={reduceMotion ? undefined : { opacity: 0, scale: 0.985, filter: "blur(6px)" }}
-                transition={{ duration: 0.46, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <StoryPanel destination={destination} executeCommand={executeCommand} />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+  setHistory(items=>[...items.slice(-19),{command,output}]);setInput("");panel.current?.scrollTo({top:0,behavior:"instant"});
+ }
+ function onKeyDown(event:KeyboardEvent<HTMLInputElement>){
+  event.stopPropagation();
+  if(event.key==="Tab"&&!event.shiftKey&&input.trim()){const match=[...destinations.map(item=>item.command),"help","clear","home","play","fetch","dance","follow","park"].find(item=>item.startsWith(input.toLowerCase()));if(match&&match!==input){event.preventDefault();setInput(match);}}
+  if(event.key==="ArrowUp"){event.preventDefault();historyIndex.current=Math.max(0,historyIndex.current-1);setInput(commands.current[historyIndex.current]??"");}
+  if(event.key==="ArrowDown"){event.preventDefault();historyIndex.current=Math.min(commands.current.length,historyIndex.current+1);setInput(commands.current[historyIndex.current]??"");}
+ }
+ function submit(event:FormEvent){event.preventDefault();executeCommand(input);}
+ return <main className="story-shell"><a className="skip-link" href="#odin-command">Skip to command input</a><SiteHeader mode="story"/>
+  <div className="playground-heading"><div><span className="mini-label">TECHSTORY / AN INTERACTIVE FIELD GUIDE</span><h1>Follow the <span>signal.</span></h1></div><button className="plain-button" onClick={()=>callOdin("hello")}>Need a sidekick? <ArrowUpRight size={17}/></button></div>
+  <section className="explorer"><aside className="explorer-nav"><div className="explorer-label"><Command size={17}/><span>EXPLORER</span></div><button className={destination==="map"?"is-active":""} onClick={()=>executeCommand("map")}><Plus size={14}/><span>Overview</span><span>00</span></button>{destinations.map((item,index)=><button className={destination===item.id?"is-active":""} key={item.id} onClick={()=>executeCommand(item.id==="cv"?"open cv":item.command)} data-testid={`chapter-${item.id}`}><span className="nav-dot"/><span>{item.label}</span><span>0{index+1}</span></button>)}<div className="explorer-foot"><span className="status-dot"/>LOCAL SESSION<br/><span>No wrong turns here.</span></div></aside>
+  <div className="explorer-main"><div className="explorer-breadcrumb"><span>sasan / portfolio / <strong>{destination}</strong></span><span>READ. EXPLORE. REPEAT.</span></div><div className="story-panel" ref={panel} key={destination}><StoryPanel destination={destination} executeCommand={executeCommand}/></div><div className="command-console"><div className="console-output" aria-live="polite">{history.at(-1)?.output??"Console cleared. Ready when you are."}</div><form onSubmit={submit}><label htmlFor="odin-command"><Command size={17}/><span className="sr-only">Enter a TechStory command</span></label><input id="odin-command" value={input} onChange={event=>setInput(event.target.value)} onKeyDown={onKeyDown} placeholder="Try ‘travel projects’ or ‘play’" autoComplete="off" spellCheck={false}/><button type="submit" aria-label="Run command">Run <ArrowRight size={16}/></button></form><div className="console-hints"><span><kbd>Tab</kbd> autocomplete <kbd>↑</kbd> history</span><details><summary>Session log ({history.length})</summary><div>{history.map((entry,index)=><p key={index}><strong>› {entry.command}</strong>{entry.output}</p>)}</div></details></div></div></div></section>
+ </main>;
 }
-
 function StoryPanel({ destination, executeCommand }: { destination: ActiveDestination; executeCommand: (command: string) => void }) {
   if (destination === "map") {
     return (
       <div className="destination-map">
-        <div className="story-panel__heading"><p>TECHSTORY / ROUTE MAP</p><h1>Choose a destination.</h1><span>Click a command or type it into Odin’s console. Tab completes a partial command; ↑ repeats the previous one.</span></div>
+        <div className="story-panel__heading"><p>TECHSTORY / ROUTE MAP</p><h2>Choose a destination.</h2><span>Click a command or type it into Odin’s console. Tab completes a partial command; ↑ repeats the previous one.</span></div>
         <div className="destination-grid">
           {destinations.map((item, index) => (
             <button key={item.id} onClick={() => executeCommand(item.command)} data-testid={`destination-${item.id}`}>
@@ -348,5 +137,5 @@ function StoryPanel({ destination, executeCommand }: { destination: ActiveDestin
 }
 
 function StoryChapter({ overline, title, children }: { overline: string; title: string; children: ReactNode }) {
-  return <div className="story-chapter"><div className="story-panel__heading"><p>{overline}</p><h1>{title}</h1></div>{children}</div>;
+  return <div className="story-chapter"><div className="story-panel__heading"><p>{overline}</p><h2>{title}</h2></div>{children}</div>;
 }

@@ -1,98 +1,35 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Compass, TerminalSquare } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+import { ArrowDown, ArrowUpRight, Command, MoveUpRight, Play, Plus } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
-import { Spotlight } from "@/components/ui/spotlight";
-import { SplineScene } from "@/components/ui/spline-scene";
-import { profile } from "@/data/portfolio";
-
-const reveal = { hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } };
-
-const odinMessages = {
-  default: "Welcome aboard. I’m Odin, Sasan’s guide. Pick your route and I’ll handle the navigation.",
-  general: "A clean, familiar route through the work. You’ll still find me along the way.",
-  story: "Good choice. We’ll use a command deck to travel through every chapter.",
-};
+import { callOdin } from "@/components/odin-companion";
+import { profile, projects } from "@/data/portfolio";
 
 export function LandingPage() {
-  const reduceMotion = useReducedMotion();
-  const [activeRoute, setActiveRoute] = useState<keyof typeof odinMessages>("default");
-  const initial = reduceMotion ? false : "hidden";
-
-  return (
-    <main className="landing-shell">
-      <a className="skip-link" href="#journey-options">Skip to journey options</a>
-      <SiteHeader />
-
-      <section id="top" className="hero hero--portal" aria-labelledby="hero-title">
-        <Spotlight />
-        <div className="hero-copy">
-          <motion.div className="availability" initial={initial} animate="visible" variants={reveal} transition={{ duration: 0.6 }}>
-            <span /> Graduate · Building in production
-          </motion.div>
-          <motion.p className="eyebrow" initial={initial} animate="visible" variants={reveal} transition={{ duration: 0.7, delay: 0.08 }}>
-            Sasan Dilantha · {profile.role}
-          </motion.p>
-          <motion.h1 id="hero-title" initial={initial} animate="visible" variants={reveal} transition={{ duration: 0.75, delay: 0.16 }}>
-            Every project is a place. <em>Choose how you arrive.</em>
-          </motion.h1>
-          <motion.p className="hero-summary" initial={initial} animate="visible" variants={reveal} transition={{ duration: 0.75, delay: 0.24 }}>
-            Explore the work of a Computer Science graduate engineering intelligent products across software, AI, data, cloud, and connected devices.
-          </motion.p>
-
-          <motion.div id="journey-options" className="journey-options" initial={initial} animate="visible" variants={reveal} transition={{ duration: 0.75, delay: 0.32 }}>
-            <Link
-              className="journey-card"
-              href="/portfolio"
-              onMouseEnter={() => setActiveRoute("general")}
-              onMouseLeave={() => setActiveRoute("default")}
-              onFocus={() => setActiveRoute("general")}
-              data-testid="general-route"
-            >
-              <span className="journey-card__icon"><Compass size={18} /></span>
-              <span><strong>General experience</strong><small>Browse with familiar sections</small></span>
-              <ArrowRight size={17} />
-            </Link>
-            <Link
-              className="journey-card journey-card--accent"
-              href="/story"
-              onMouseEnter={() => setActiveRoute("story")}
-              onMouseLeave={() => setActiveRoute("default")}
-              onFocus={() => setActiveRoute("story")}
-              data-testid="story-route"
-            >
-              <span className="journey-card__icon"><TerminalSquare size={18} /></span>
-              <span><strong>TechStory journey</strong><small>Pilot the interactive command deck</small></span>
-              <ArrowRight size={17} />
-            </Link>
-          </motion.div>
-        </div>
-
-        <motion.div className="hero-visual" initial={reduceMotion ? false : { opacity: 0, scale: 0.975 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.1 }}>
-          <div className="scene-frame">
-            <SplineScene scene="/assets/robot.splinecode" />
-            <div className="scene-vignette" aria-hidden="true" />
-            <motion.div
-              className="odin-dialogue"
-              key={activeRoute}
-              initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-            >
-              <span>ODIN // NAVIGATOR</span>
-              <p>{odinMessages[activeRoute]}</p>
-            </motion.div>
-            <p className="scene-hint"><span /> Move your cursor to meet Odin</p>
-          </div>
-        </motion.div>
-
-        <div className="hero-meta" aria-label="Current focus">
-          <p><span>Now</span> Agentic AI · scalable software · AIoT</p>
-          <p className="hero-meta__route">ROUTE SELECT / 00</p>
-        </div>
-      </section>
-    </main>
-  );
+  const [active, setActive] = useState(0);
+  return <main className="landing-shell">
+    <a className="skip-link" href="#explore">Skip to experiences</a>
+    <SiteHeader />
+    <section className="launch-hero" aria-labelledby="hero-title">
+      <div className="hero-kicker"><span className="status-dot" /> ENGINEER BY TRADE. EXPLORER BY DEFAULT.<span className="hero-coordinate">6.9271° N / 79.8612° E</span></div>
+      <h1 id="hero-title">A little human.<br /><span>A lot of</span><br /><span className="hero-last">possibility<em>.</em></span></h1>
+      <div className="launch-bottom"><p>I’m Sasan. I turn complex problems into intelligent software—connecting AI, data, and the world outside your screen.</p><div><Link className="primary-button" href="/portfolio">Explore my work <ArrowUpRight size={18} /></Link><button className="plain-button" onClick={() => callOdin("hello")}><Play size={14} /> Meet my sidekick</button></div></div>
+      <div className="hero-baseline"><span>SOFTWARE ENGINEER + AI BUILDER</span><a href="#explore">SCROLL TO EXPLORE <ArrowDown size={13} /></a><span>SRI LANKA → EVERYWHERE</span></div>
+    </section>
+    <section className="entry-section" id="explore" aria-labelledby="entry-title">
+      <div className="section-label"><span>01 / CHOOSE YOUR EXPERIENCE</span><Plus size={16} /></div>
+      <div className="entry-heading"><h2 id="entry-title">There’s more than<br />one way <span>in.</span></h2><p>The same work. Two completely different ways to discover it. Follow your curiosity.</p></div>
+      <div className="experience-doors"><Link href="/portfolio" className="experience-door" data-testid="general-route"><span className="door-number">01</span><div><span className="mini-label">FOR THE BIG PICTURE</span><h3>The portfolio.</h3><p>Selected work. Real experience. The whole story.</p></div><MoveUpRight size={36} strokeWidth={1} /></Link><Link href="/story" className="experience-door experience-door--blue" data-testid="story-route"><span className="door-number"><Command size={32} strokeWidth={1} /></span><div><span className="mini-label">FOR THE CURIOUS MIND</span><h3>The playground.</h3><p>A command line, six chapters, and your own way through.</p></div><MoveUpRight size={36} strokeWidth={1} /></Link></div>
+    </section>
+    <section className="selected-section" aria-labelledby="selected-title">
+      <div className="section-label"><span>02 / SELECTED TRANSMISSIONS</span><span>2024 — NOW</span></div>
+      <div className="selected-heading"><h2 id="selected-title">Built to leave<br /><span>an impact.</span></h2><Link className="text-link" href="/portfolio#projects">View all six projects <ArrowUpRight size={17} /></Link></div>
+      <div className="project-showcase"><div className="project-selector" role="tablist" aria-label="Featured projects">{projects.slice(0,3).map((project,index) => <button key={project.id} role="tab" aria-selected={active===index} tabIndex={active===index ? 0 : -1} onKeyDown={(event) => { const direction = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0; if (direction || event.key === "Home" || event.key === "End") { event.preventDefault(); const next = event.key === "Home" ? 0 : event.key === "End" ? 2 : (index + direction + 3) % 3; setActive(next); document.getElementById(`feature-tab-${next}`)?.focus(); } }} aria-controls="featured-project" id={`feature-tab-${index}`} onClick={() => setActive(index)}><span>{project.index}</span><strong>{project.title}</strong><ArrowUpRight size={19} /></button>)}</div><article id="featured-project" role="tabpanel" aria-labelledby={`feature-tab-${active}`} className="featured-description"><span className="mini-label">{projects[active].type}</span><h3>{projects[active].title}</h3><p>{projects[active].description}</p><div className="tag-list">{projects[active].stack.map(tool=><span key={tool}>{tool}</span>)}</div><Link className="text-link" href={`/portfolio#${projects[active].id}`}>Explore the project <ArrowUpRight size={17} /></Link></article></div>
+    </section>
+    <section className="play-invite"><span className="mini-label">A SMALL BREAK FROM SERIOUS THINGS</span><h2>Good software has<br /><span>a little personality.</span></h2><p>Odin isn’t part of the furniture. Drag him around, play fetch, or let him follow your curiosity.</p><div><button className="primary-button" onClick={()=>callOdin("fetch")}>Play with Odin <CircleIcon /></button><button className="plain-button" onClick={()=>callOdin("follow")}>Take him for a walk <ArrowUpRight size={16}/></button></div></section>
+    <footer className="site-footer"><Link href="/" className="footer-name">SASAN<br />DILANTHA<span>.</span></Link><div><a href={profile.links.email}>Let’s build something worth making <ArrowUpRight size={18}/></a><p>© {new Date().getFullYear()} / Built with curiosity.</p></div></footer>
+  </main>;
 }
+function CircleIcon(){return <Play size={15}/>;}

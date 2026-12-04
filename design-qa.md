@@ -64,3 +64,64 @@ The terminal chrome, output buffer, prompt, input line, and status bar were insp
 - [x] Run lint, TypeScript, and production build.
 
 final result: passed
+
+---
+
+# Portfolio studio redesign — 2026-09-23
+
+This redesign supersedes the visual treatment described in the earlier terminal-only review while retaining the two-route concept, Odin, and all profile/project content.
+
+## Delivered
+
+- Editorial landing page with route selection and selected-work previews.
+- Graphite/muted teal dark theme and ivory/sage light theme across all three routes.
+- System theme on first visit, saved preference thereafter, and early theme initialization.
+- Existing Spline robot reused with matching scene backgrounds, pause/resume, reduced-motion support, offscreen/hidden-tab suspension, and retry fallback.
+- Responsive navigation, project category filters, meaningful secondary project-link labels, and direct project anchors.
+- Stable TechStory workspace, visible Run control, corrected `download cv` parsing, and keyboard completion that permits focus to leave the input. Command keyboard events are isolated from the Spline runtime.
+
+## Verification
+
+- `npm run check`: passed (ESLint and TypeScript).
+- `npm run build`: passed; all portfolio routes statically generated.
+- Browser review in Codex in-app Browser at desktop (1440 × 1000), tablet (900 × 900), and phone (390 × 844) viewports.
+- Inspected both themes; verified saved theme after reload and route navigation.
+- Verified navigation into Portfolio and TechStory, mobile menu open/close and route selection, Odin pause/resume state, connected-systems project filtering (two matching projects), terminal execution, résumé command, and focus advancing from a complete command to Run.
+- No horizontal page overflow in measured phone and tablet states.
+- Corrected mobile robot framing and tablet panel sizing; confirmed the tablet content viewport is scrollable (393px viewport / 692px content).
+- Final CSS-only tablet sizing adjustment verified in browser after the successful production build.
+- Reduced-motion and scene failure handling were reviewed in code; OS-level reduced-motion emulation and forced WebGL failure were not exercised.
+- During development, an HMR-only inline-script warning and a rejected Spline transparent color appeared. The scene now receives a supported opaque theme color; reload/navigation produced no new application errors.
+
+No deployment was performed. The existing local development server remains available at http://localhost:3000.
+
+---
+
+# Blue playground rebuild — 2026-09-23
+
+This revision supersedes the studio treatment above following the request to keep only the core concept, remove the robot enclosure, and use blue in both themes.
+
+## Delivered
+
+- New full-width typographic landing, two experience entrances, and keyboard-operable featured project selector.
+- Rebuilt portfolio with expandable project ledger, category filters, career chronology, toolkit, and blue contact section.
+- Rebuilt TechStory as an explorer with chapter navigation, reading area, command composer, and session log.
+- Midnight/navy and ice/cobalt themes; no green palette.
+- One shared transparent Spline companion across all routes. Drag, pet, follow, fetch with score, dance, park, hide, and recall controls. Escape parks Odin. Hiding pauses the existing scene rather than recreating it.
+- Compact mobile companion, bounded movement, automatic clearance when typing, and a stable fixed-size scene camera scaled with CSS to avoid camera resets during viewport changes.
+- Reduced-motion handling, hidden-tab suspension, lazy scene import, loading timeout, and retry fallback.
+
+## Verification
+
+- Browser review at desktop 1265 × 712, tablet 900 × 900, and phone 390 × 844.
+- Verified transparent robot rendering in light and dark themes; dragging; follow behavior; fetch counter increment; dance; park; hide and recall; persistent companion across navigation.
+- Verified mobile navigation and theme switch; no horizontal page overflow in measured phone/tablet states.
+- Verified project filtering (Connected systems yields two), project disclosure, and keyboard selection of featured projects.
+- Verified command autocomplete, execution, help, résumé chapter, and Tab advancing from a completed command to Run.
+- Fixed a companion collision with Run: focusing a text input now clears its working area, and the playground dock sits above the console.
+- Fixed camera framing across breakpoints by keeping the WebGL scene dimensions constant and scaling the mobile canvas.
+- Production build, ESLint, and TypeScript checks passed during this revision; final checks repeated after the camera change.
+- Browser error log was empty. The existing Spline asset/runtime emits conversion and alpha-parser warnings; visual alpha transparency was verified in both themes.
+- OS reduced-motion and forced WebGL failure were reviewed in code, not browser-emulated.
+
+No deployment was performed. Preview: http://localhost:3000.
