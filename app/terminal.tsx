@@ -20,7 +20,7 @@ function Prompt({ directory }: { directory: string }) {
   );
 }
 
-export function Terminal() {
+export function Terminal({ active, onHide }: { active: boolean; onHide: () => void }) {
   const [directory, setDirectory] = useState(homeDirectory);
   const [input, setInput] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
@@ -31,8 +31,8 @@ export function Terminal() {
   const draft = useRef("");
 
   useEffect(() => {
-    if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
-  }, []);
+    if (active && window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
+  }, [active]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -111,13 +111,16 @@ export function Terminal() {
   return (
     <section className="terminal" aria-label="Portfolio terminal">
       <div className="terminal-titlebar">
-        <span className="terminal-lights" aria-hidden="true"><i /><i /><i /></span>
-        <h1 aria-label={`${profile.name} portfolio terminal`}><span className="terminal-mark" aria-hidden="true">›_</span> portfolio.sh</h1>
+        <div className="terminal-lights">
+          <button className="terminal-hide" type="button" aria-label="Minimize terminal" onClick={onHide} />
+          <i aria-hidden="true" /><i aria-hidden="true" />
+        </div>
+        <h1 aria-label={`${profile.name} portfolio terminal`}><span className="terminal-mark" aria-hidden="true" /> portfolio.sh</h1>
       </div>
 
       <div className="terminal-surface">
         <div className="terminal-art" aria-hidden="true">
-          <GlitchField />
+          <GlitchField active={active} />
           <div className="terminal-reticle" />
           <span className="bird-signal" />
         </div>

@@ -1,9 +1,5 @@
-import { Terminal } from "./terminal";
+import { TerminalDesktop } from "./terminal-desktop";
 
 export default function Home() {
-  return (
-    <main className="terminal-page">
-      <Terminal />
-    </main>
-  );
+  return <TerminalDesktop />;
 }

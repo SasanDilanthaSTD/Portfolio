@@ -7,10 +7,11 @@ const colors = ["#26334e", "#394463", "#293753", "#4d384f", "#9c3b52"];
 const horizontalStep = 16;
 const verticalStep = 18;
 
-export function GlitchField() {
+export function GlitchField({ active }: { active: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (!active) return;
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
@@ -30,7 +31,7 @@ export function GlitchField() {
 
     function resize() {
       if (!canvas || !context) return;
-      const { width, height } = canvas.getBoundingClientRect();
+      const { clientWidth: width, clientHeight: height } = canvas;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
@@ -64,7 +65,7 @@ export function GlitchField() {
       visibility.disconnect();
       window.clearInterval(interval);
     };
-  }, []);
+  }, [active]);
 
   return <canvas className="glitch-canvas" ref={canvasRef} aria-hidden="true" />;
 }

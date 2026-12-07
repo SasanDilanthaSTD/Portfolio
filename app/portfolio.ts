@@ -6,6 +6,7 @@ export const profile = {
   about: "I’m a computer science graduate working across full-stack development, applied machine learning, and cloud infrastructure. I like taking a workflow from an idea to something people can use and operate.",
   email: "sasandilantha@gmail.com",
   github: "https://github.com/SasanDilantha",
+  socialX: "https://x.com/sasan_dilantha",
   linkedin: "https://www.linkedin.com/in/sasan-dilantha/",
 };
 
