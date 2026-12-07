@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
-const logoSource = "/sri-lankan-bird-logo-binary-geometry.svg";
+const logoSource = "/brand/full-emblem-on-light.svg";
 const popoverId = "logo-decoder";
 const bytes = "01010011 01100001 01110011 01100001 01101110 00100000 01000100 01101001 01101100 01100001 01101110 01110100 01101000 01100001"
   .split(" ")
@@ -102,6 +103,7 @@ export function LogoDecoder() {
         <div className="decoder-body">
           <figure className="decoder-figure">
             <div className="decoder-emblem" role="img" aria-label="Sri Lankan bird emblem with binary geometry">
+              <Image className="decoder-emblem-image" src={logoSource} width={971} height={1620} alt="" unoptimized />
               {typeof geometry === "object" && (
                 <svg className="decoder-highlight" viewBox={geometry.viewBox} fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   {geometry.groups[active].map((mark, index) => mark.kind === "loop" ? (

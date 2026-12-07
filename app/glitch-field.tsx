@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 const glyphs = "01ABCDEFHIKLMNPRSTUVWXYZ+*#<>/=[]:;";
-const colors = ["#26334e", "#394463", "#293753", "#4d384f", "#9c3b52"];
+const glyphColorTokens = ["--glyph-dim", "--glyph-mid", "--glyph-bright"];
 const horizontalStep = 16;
 const verticalStep = 18;
 
@@ -16,6 +16,8 @@ export function GlitchField({ active }: { active: boolean }) {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
 
+    const style = window.getComputedStyle(canvas);
+    const colors = glyphColorTokens.map((token) => style.getPropertyValue(token).trim());
     let columns = 0;
     let rows = 0;
     let visible = false;

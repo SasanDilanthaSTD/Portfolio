@@ -5,6 +5,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: `${profile.name} · Terminal`,
   description: `${profile.summary} Explore my work through an interactive terminal portfolio.`,
+  icons: {
+    icon: [{ url: "/brand/favicon-on-light.ico", sizes: "any", media: "(prefers-color-scheme: light)" }],
+  },
   openGraph: {
     title: `${profile.name} · Terminal`,
     description: profile.summary,
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080b13",
+  themeColor: "#0A0E17",
   colorScheme: "dark",
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
