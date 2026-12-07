@@ -15,7 +15,7 @@ const files = new Map([
     `${title} · ${organization}\n${period}\n${description}`,
   ).join("\n\n")],
   [`${homeDirectory}/stack.txt`, skillGroups.map(({ title, items }) => `${title}\n${items.join(" · ")}`).join("\n\n")],
-  [`${homeDirectory}/contact.txt`, [profile.name, profile.email, profile.github, profile.linkedin].join("\n")],
+  [`${homeDirectory}/contact.txt`, [profile.name, profile.email, profile.github, profile.githubSecondary, profile.linkedin].join("\n")],
 ]);
 
 for (const project of projects) {

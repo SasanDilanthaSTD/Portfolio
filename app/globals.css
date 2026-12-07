@@ -302,7 +302,7 @@ body {
 .floating-dock {
   position: relative;
   z-index: 2;
-  width: min(100%, 25.5rem);
+  width: min(100%, 32.5rem);
   justify-self: center;
   padding: .75rem clamp(.375rem, calc((100vw - 20rem) / 7), 1rem);
   border-radius: 1rem;
@@ -312,7 +312,7 @@ body {
 
 .floating-dock ul {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 2.5rem));
+  grid-template-columns: repeat(9, minmax(0, 2.5rem));
   justify-content: space-between;
   padding: 0;
   margin: 0;
@@ -400,6 +400,14 @@ body {
 }
 
 .dock-tile:focus-visible + .dock-label { opacity: 1; transform: translate(-50%, 0); }
+
+.dock-item:last-child .dock-label {
+  right: 0;
+  left: auto;
+  transform: translateY(.2rem);
+}
+
+.dock-item:last-child .dock-tile:focus-visible + .dock-label { transform: translateY(0); }
 
 .dock-label-brand {
   display: grid;
@@ -610,6 +618,7 @@ body {
   }
 
   .dock-tile:hover + .dock-label { opacity: 1; transform: translate(-50%, 0); }
+  .dock-item:last-child .dock-tile:hover + .dock-label { transform: translateY(0); }
 }
 
 .dock-tile:active::before, .dock-tile:active > :is(.dock-icon, .dock-brand) {

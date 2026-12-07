@@ -5,7 +5,7 @@ import { LogoDecoder } from "./logo-decoder";
 import { profile } from "./portfolio";
 import { Terminal } from "./terminal";
 
-type DockIconName = "home" | "terminal-2" | "new-section" | "exchange" | "brand-x" | "brand-github";
+type DockIconName = "home" | "terminal-2" | "new-section" | "exchange" | "brand-x" | "brand-github" | "brand-linkedin";
 
 function DockIcon({ name }: { name: DockIconName }) {
   return <span className="dock-icon" aria-hidden="true" style={{ maskImage: `url(/dock-icons/${name}.svg)` }} />;
@@ -94,12 +94,14 @@ export function TerminalDesktop() {
           </li>
 
           <DockLink label="Projects" icon="new-section" href={`${profile.github}?tab=repositories`} />
+          <DockLink label="LinkedIn" icon="brand-linkedin" href={profile.linkedin} />
 
           <LogoDecoder />
 
           <DockLink label="Activity" icon="exchange" href={`${profile.github}?tab=overview`} />
           <DockLink label="X" icon="brand-x" href={profile.socialX} />
           <DockLink label="GitHub" icon="brand-github" href={profile.github} />
+          <DockLink label="GitHub · SasanDilanthaSTD" icon="brand-github" href={profile.githubSecondary} />
         </ul>
       </nav>
     </main>
